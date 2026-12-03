@@ -62,7 +62,7 @@ export function ChampionshipPage() {
         <Decor name="arrow" from="xl" className="-left-28 top-12 w-[180px] min-[1360px]:-left-20" />
         <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_340px]">
           <div>
-            <SectionHead eyebrow="24 events" title="Events" />
+            <SectionHead eyebrow="25 events" title="Events" />
             {(["M", "W"] as Gender[]).map((g) => (
               <div key={g} className="mt-8">
                 <h3 className="text-[15px] font-semibold text-ink">

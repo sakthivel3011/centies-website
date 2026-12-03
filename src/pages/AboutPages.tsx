@@ -32,7 +32,7 @@ export function AboutPage() {
                 Coimbatore ({ORG.regNo}).
               </p>
               <p>
-                The championship began in 2010 with just two games — Volleyball and Table Tennis for men and women. It now has 14 events for men and 10 for women, with Men’s Cricket added in the
+                The championship began in 2010 with just two games — Volleyball and Table Tennis for men and women. It now has 14 events for men and 11 for women — 5-a-side Football for women joins in 2027 — with Men’s Cricket added in the
                 15th CENTIES Championship 2026, which drew <b className="font-semibold text-ink">384 teams from 26 colleges</b>. CENTIES holds its General Body Meeting twice a year to review
                 progress and plan what comes next.
               </p>
@@ -52,7 +52,7 @@ export function AboutPage() {
               </div>
               <div className="py-5 pl-5">
                 <dt className="text-[13px] text-muted">2027 championship</dt>
-                <dd className="mt-1 text-3xl font-semibold tracking-tight text-ink">24 events</dd>
+                <dd className="mt-1 text-3xl font-semibold tracking-tight text-ink">25 events</dd>
               </div>
             </dl>
           </Reveal>

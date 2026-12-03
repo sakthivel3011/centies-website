@@ -112,6 +112,14 @@
   "year": 2025
  },
  {
+  "category": "results",
+  "title": "15th CENTIES Championship 2026 \u2014 results",
+  "file": "/docs/results/centies-results-2026.pdf",
+  "bytes": 326056,
+  "type": "PDF",
+  "year": 2026
+ },
+ {
   "category": "organizers",
   "title": "Organising colleges 2010 \u2013 2016",
   "file": "/docs/organizers/centies-organisers-2010-2016.pdf",
@@ -152,6 +160,38 @@
   "year": 2020
  },
  {
+  "category": "organizers",
+  "title": "Organising colleges 2023",
+  "file": "/docs/organizers/centies-organisers-2023.pdf",
+  "bytes": 286404,
+  "type": "PDF",
+  "year": 2023
+ },
+ {
+  "category": "organizers",
+  "title": "Organising colleges 2024",
+  "file": "/docs/organizers/centies-organisers-2024.pdf",
+  "bytes": 286660,
+  "type": "PDF",
+  "year": 2024
+ },
+ {
+  "category": "organizers",
+  "title": "Organising colleges 2025",
+  "file": "/docs/organizers/centies-organisers-2025.pdf",
+  "bytes": 273049,
+  "type": "PDF",
+  "year": 2025
+ },
+ {
+  "category": "organizers",
+  "title": "Organising colleges 2026",
+  "file": "/docs/organizers/centies-organisers-2026.pdf",
+  "bytes": 275513,
+  "type": "PDF",
+  "year": 2026
+ },
+ {
   "category": "sponsors",
   "title": "Trophy sponsors 2010 \u2013 2019",
   "file": "/docs/sponsors/trophy-sponsors-2010-2019.pdf",
@@ -168,10 +208,18 @@
   "year": 2020
  },
  {
+  "category": "sponsors",
+  "title": "Trophy sponsors \u2013 revised list (current)",
+  "file": "/docs/sponsors/trophy-sponsors-2027.pdf",
+  "bytes": 244811,
+  "type": "PDF",
+  "year": 2027
+ },
+ {
   "category": "forms",
   "title": "Rules & regulations \u2014 16th CENTIES Championship 2027",
   "file": "/docs/forms/16th-CENTIES-Championship-2027-Rules-and-Regulations.pdf",
-  "bytes": 250236,
+  "bytes": 530020,
   "type": "PDF",
   "note": "General rules, system of play and squad sizes for every event"
  },

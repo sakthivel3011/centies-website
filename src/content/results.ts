@@ -1,7 +1,7 @@
 /**
  * Championship results.
- * - RESULTS: team results per year, from the official results PDFs in public/docs/results (2025, 2024, 2023: winner and
- *   runner; 2020: the first four places).
+ * - RESULTS: team results per year, from the official results PDFs in public/docs/results (2026, 2025, 2024, 2023: winner
+ *   and runner; 2020: the first four places).
  * - ROLL: winner and runner of every event, every year since 2010, for the "Roll of champions" table. 2010 – 2019 come from
  *   the "15th CENTIES Championship 2026" booklet; 2020 onwards are taken from RESULTS (the official PDFs), so the two
  *   always agree.
@@ -27,6 +27,8 @@ export const COLLEGES: Record<string, string> = {
   KGISL: "KGISL Institute of Technology, Coimbatore",
   KKIT: "Kalaignar Karunanidhi Institute of Technology, Coimbatore",
   KPRIET: "KPR Institute of Engineering and Technology, Coimbatore",
+  NCT: "Nandha College of Technology, Perundurai",
+  NEC: "Nandha Engineering College, Perundurai",
   NIET: "Nehru Institute of Engineering and Technology, Coimbatore",
   PSGCT: "PSG College of Technology, Coimbatore",
   SKCT: "Sri Krishna College of Technology, Coimbatore",
@@ -51,6 +53,38 @@ const p = (event: string, winner: string, runner: string, third?: string, fourth
 
 /** Newest first. */
 export const RESULTS: YearResults[] = [
+  {
+    year: 2026,
+    edition: 15,
+    M: [
+      p("Athletics", "KPRIET", "KCT"),
+      p("Badminton", "KCT", "PSGCT"),
+      p("Ball Badminton", "KEC", "SNSCT"),
+      p("Basketball", "KCT", "KEC"),
+      p("Chess", "PSGCT", "KPRIET"),
+      p("Cricket", "KPRIET", "NCT"),
+      p("Football", "KPRIET", "KCT"),
+      p("Handball", "SSIET", "KEC"),
+      p("Hockey", "KEC", "HCET"),
+      p("Kabaddi", "HCET", "KGISL"),
+      p("Kho-Kho", "KEC", "PSGCT"),
+      p("Table Tennis", "KEC", "KKIT"),
+      p("Tennis", "KCT", "KEC"),
+      p("Volleyball", "SSIET", "KGISL"),
+    ],
+    W: [
+      p("Athletics", "KEC", "KPRIET"),
+      p("Badminton", "KCT", "KEC"),
+      p("Ball Badminton", "KPRIET", "PSGCT"),
+      p("Basketball", "KPRIET", "KEC"),
+      p("Chess", "PSGCT", "VCET"),
+      p("Kabaddi", "NEC", "KEC"),
+      p("Kho-Kho", "GCT", "NEC"),
+      p("Table Tennis", "KEC", "GCT"),
+      p("Throwball", "KKIT", "SNSCT"),
+      p("Volleyball", "KPRIET", "KGISL"),
+    ],
+  },
   {
     year: 2025,
     edition: 14,
@@ -177,12 +211,22 @@ export const LATEST = RESULTS[0];
 
 /** Colleges ranked by number of team titles (men + women) in one year. */
 export function titleLeaders(r: YearResults = LATEST, limit = 3) {
-  const counts = new Map<string, number>();
-  for (const x of [...r.M, ...r.W]) counts.set(x.winner, (counts.get(x.winner) ?? 0) + 1);
+  const counts = new Map<string, { titles: number; runners: number }>();
+  const add = (code: string, k: "titles" | "runners") => {
+    const c = counts.get(code) ?? { titles: 0, runners: 0 };
+    c[k]++;
+    counts.set(code, c);
+  };
+  for (const x of [...r.M, ...r.W]) {
+    add(x.winner, "titles");
+    if (x.runner) add(x.runner, "runners");
+  }
+  // Like a medal table: most titles first; on equal titles, more runner-up places ranks higher (then by name).
   return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1])
+    .filter(([, c]) => c.titles > 0)
+    .sort((a, b) => b[1].titles - a[1].titles || b[1].runners - a[1].runners || college(a[0]).localeCompare(college(b[0])))
     .slice(0, limit)
-    .map(([code, titles]) => ({ college: college(code), titles }));
+    .map(([code, c]) => ({ college: college(code), titles: c.titles, runners: c.runners }));
 }
 
 /* ---------- Roll of champions (2010 – 2019 from the booklet) ---------- */
@@ -241,5 +285,7 @@ export function rollFor(g: Gender, event: string): RollRow[] {
   return rows;
 }
 
-/** Events in the roll for each category, in the usual order. */
-export const ROLL_EVENTS: Record<Gender, string[]> = { M: Object.keys(BOOKLET.M), W: Object.keys(BOOKLET.W) };
+/** Events in the roll for each category, in the usual order: the booklet's events, plus any held since (men's Cricket from
+ *  2026, women's Kabaddi from 2025, …), placed alphabetically. */
+const rollEvents = (g: Gender) => [...new Set([...Object.keys(BOOKLET[g]), ...RESULTS.flatMap((r) => r[g].map((e) => e.event))])].sort((a, b) => a.localeCompare(b));
+export const ROLL_EVENTS: Record<Gender, string[]> = { M: rollEvents("M"), W: rollEvents("W") };

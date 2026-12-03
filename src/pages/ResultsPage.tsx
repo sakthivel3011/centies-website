@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { college, collegeShort, RESULTS, ROLL_EVENTS, rollFor } from "../content/results";
-import { EDITIONS } from "../content/history";
+import { EDITIONS, NOT_HELD } from "../content/history";
 import { DOCS, fileSize } from "../content/data";
 import { GENDER_LABEL, type Gender } from "../content/sports";
 import { btn, Decor, Icon, IconNext, PageHero, Reveal, SectionHead } from "../components/ui";
@@ -114,7 +114,7 @@ export function ResultsPage() {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((d) => {
               const ed = EDITIONS.find((e) => e.year === d.year);
-              return (
+              return [
                 <Reveal as="li" key={d.file} className="flex flex-col rounded-xl border border-line p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -138,8 +138,16 @@ export function ResultsPage() {
                       <Icon name="download" className="size-4" />
                     </a>
                   </div>
-                </Reveal>
-              );
+                </Reveal>,
+                // The years with no championship, in their place between 2023 and 2020.
+                d.year === NOT_HELD.after && (
+                  <Reveal as="li" key="not-held" className="flex flex-col rounded-xl border border-dashed border-line p-5">
+                    <p className="text-3xl font-semibold leading-none tracking-tight text-muted tabular-nums">{NOT_HELD.label}</p>
+                    <p className="mt-1.5 text-sm font-medium text-ink">No championship</p>
+                    <p className="mt-3 text-[13px] text-muted">{NOT_HELD.text}</p>
+                  </Reveal>
+                ),
+              ];
             })}
           </ul>
         </div>
@@ -206,8 +214,8 @@ function RollOfChampions() {
           </table>
         </div>
         <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-muted">
-          2010 – 2019 from the CENTIES Championship booklet; 2020 onwards from the official results. From 2014 to 2018 Chess was one event for men and women together (marked M &amp; W). There
-          were no championships in 2021 and 2022. Some older colleges are shown by their short code, as in the booklet.
+          2010 – 2019 from the CENTIES Championship booklet; 2020 onwards from the official results. From 2014 to 2018 Chess was one event for men and women together (marked M &amp; W). The
+          CENTIES Championship was not organised in 2021 and 2022 because of the COVID-19 pandemic. Some older colleges are shown by their short code, as in the booklet.
         </p>
       </div>
     </section>

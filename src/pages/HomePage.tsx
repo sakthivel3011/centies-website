@@ -111,9 +111,9 @@ export function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
             <div>
               <SectionHead
-                eyebrow={`${SPORTS.length} sports · 24 events`}
+                eyebrow={`${SPORTS.length} sports · ${EVENTS.M.length + EVENTS.W.length} events`}
                 title="The sports of CENTIES"
-                intro="14 events for men, 10 for women. Enter as many as you like."
+                intro={`${EVENTS.M.length} events for men, ${EVENTS.W.length} for women. Enter as many as you like.`}
               />
               <ButtonLink to="/championship/rules" variant="secondary" size="sm" className="mt-6">
                 Rules
@@ -151,9 +151,10 @@ export function HomePage() {
             }
           />
           <ol className="mt-10 grid gap-4 lg:grid-cols-3">
-            {leaders.map((l) => {
-              const rank = leaders.filter((x) => x.titles > l.titles).length;
+            {leaders.map((l, rank) => {
+              // Places 1st, 2nd, 3rd in order (equal titles are already split by runner-up places).
               const p = PODIUM[rank];
+              const tied = leaders.some((x) => x !== l && x.titles === l.titles);
               return (
                 <Reveal as="li" key={l.college} className="relative overflow-hidden rounded-xl border border-line bg-white p-6">
                   {/* Coloured half on the right, cut on a diagonal, with fine cross lines and the place number */}
@@ -168,6 +169,11 @@ export function HomePage() {
                     <p className="mt-3 text-4xl font-extrabold leading-none tracking-tight text-ink tabular-nums">
                       {l.titles} <span className="text-base font-normal tracking-normal text-muted">titles</span>
                     </p>
+                    {tied && (
+                      <p className="mt-1 text-[12.5px] text-muted">
+                        + {l.runners} runner-up place{l.runners === 1 ? "" : "s"}
+                      </p>
+                    )}
                     <p className="mt-3 font-semibold leading-snug text-ink">{l.college}</p>
                   </div>
                 </Reveal>

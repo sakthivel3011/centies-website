@@ -98,7 +98,7 @@ export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
-      { path: "/", lazy: page(home, "HomePage"), handle: { meta: { title: "Home", description: "CENTIES — the Coimbatore, Erode, Nilgiris and Tiruppur District Inter Engineering Sports Championship. 16th edition in 2027 with 24 events." } } },
+      { path: "/", lazy: page(home, "HomePage"), handle: { meta: { title: "Home", description: "CENTIES — the Coimbatore, Erode, Nilgiris and Tiruppur District Inter Engineering Sports Championship. 16th edition in 2027 with 25 events." } } },
       { path: "/about", lazy: page(about, "AboutPage"), handle: { meta: { title: "About CENTIES", description: "How CENTIES began in 2009, how the championship has grown since 2010, and what it stands for." } } },
       { path: "/about/office-bearers", lazy: page(about, "OfficeBearersPage"), handle: { meta: { title: "Office bearers", description: "The executive committee leading the CENTIES Association." } } },
       { path: "/championship", lazy: page(() => import("./pages/ChampionshipPage"), "ChampionshipPage"), handle: { meta: { title: "16th CENTIES Championship 2027", description: "Events, registration fee and how to register your college for the 16th CENTIES Championship 2027." } } },

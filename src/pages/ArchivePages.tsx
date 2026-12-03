@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { EDITIONS } from "../content/history";
+import { Fragment, useState } from "react";
+import { EDITIONS, NOT_HELD } from "../content/history";
 import { OPEN_TROPHIES, TROPHY_SPONSORS } from "../content/sponsors";
 import { GENDER_LABEL, type Gender } from "../content/sports";
 import { Switch } from "../components/Switch";
@@ -10,7 +10,7 @@ const ORD = (n: number) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" 
 
 export function OrganizersPage() {
   const docs = DOCS.filter((d) => d.category === "organizers").sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
-  // Editions whose host list was published (2023 – 2025 were not), newest first
+  // Editions whose host list was published, newest first
   const hosted = EDITIONS.filter((e) => e.hosts.length > 0);
   const editions = [...hosted].reverse();
   const hostCount = new Set(hosted.flatMap((e) => e.hosts)).size;
@@ -52,7 +52,8 @@ export function OrganizersPage() {
               </thead>
               <tbody className="divide-y divide-slate-400">
                 {editions.map((e) => (
-                  <tr key={e.year} className="align-top">
+                  <Fragment key={e.year}>
+                  <tr className="align-top">
                     <th scope="row" className="px-5 py-4 font-normal">
                       <span className="block text-[17px] font-semibold tracking-tight text-ink tabular-nums">{e.year}</span>
                       <span className="block text-[13px] text-muted">{ORD(e.edition)} CENTIES</span>
@@ -61,18 +62,32 @@ export function OrganizersPage() {
                     <td className="px-5 py-4">
                       <ul className="space-y-0.5 text-ink/85">
                         {e.hosts.map((h) => (
-                          <li key={h}>{h}</li>
+                          <li key={h} className={e.events ? "py-0.5" : undefined}>
+                            {h}
+                            {e.events?.[h] && <span className="block text-[13px] text-muted">{e.events[h]}</span>}
+                          </li>
                         ))}
                       </ul>
                       {e.note && <p className="mt-2 text-[13.5px] text-muted">{e.note}</p>}
                     </td>
                     <td className="hidden px-5 py-4 text-right text-ink/85 tabular-nums md:table-cell">{e.colleges ?? "—"}</td>
                   </tr>
+                  {e.year === NOT_HELD.after && (
+                    <tr className="align-top bg-slate-50/70">
+                      <th scope="row" className="px-5 py-4 font-normal">
+                        <span className="block text-[17px] font-semibold tracking-tight text-ink tabular-nums">{NOT_HELD.label}</span>
+                        <span className="block text-[13px] text-muted">No championship</span>
+                      </th>
+                      <td className="px-5 py-4 text-muted">{NOT_HELD.text}</td>
+                      <td className="hidden px-5 py-4 text-right text-muted md:table-cell">—</td>
+                    </tr>
+                  )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-[13px] text-muted">“Colleges” is the number of engineering colleges that took part that year. Host lists for 2023 – 2025 are not published yet.</p>
+          <p className="mt-3 text-[13px] text-muted">“Colleges” is the number of engineering colleges that took part that year. From 2023 the events and dates each college hosted are listed under its name (M = men, W = women).</p>
         </div>
       </section>
 
@@ -90,7 +105,7 @@ export function OrganizersPage() {
 }
 
 export function SponsorsPage() {
-  const docs = DOCS.filter((d) => d.category === "sponsors");
+  const docs = DOCS.filter((d) => d.category === "sponsors").sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
   const [g, setG] = useState<Gender>("M");
   const [switched, setSwitched] = useState(false); // slide the table in only after the first tab change
   const rows = TROPHY_SPONSORS[g];
@@ -181,8 +196,9 @@ export function SponsorsPage() {
 
 export function GrantsPage() {
   const awards = [
-    { t: "Winner & runner-up trophies", d: "Trophies for every men’s and women’s event, sponsored by member colleges and well-wishers." },
-    { t: "Certificates up to 4th place", d: "Certificates are issued for the first four places in every event." },
+    { t: "Winner & runner-up trophies", d: "Rolling trophies and certificates for the winners and runners-up of every men’s and women’s event, sponsored by member colleges and well-wishers." },
+    { t: "Certificates for 3rd and 4th", d: "The teams in third and fourth place receive certificates." },
+    { t: "E-Certificates for every player", d: "All other participants receive an E-Certificate for taking part, which they can download and verify online." },
     { t: "Fair Play Award", d: "Given to an institution for on-field behaviour and punctuality of its players, team managers and coaches." },
   ];
   return (
@@ -200,7 +216,7 @@ export function GrantsPage() {
         <Decor name="ribbon" className="-right-20 top-10 w-[300px]" />
         <div className="mx-auto max-w-6xl px-4 py-20">
           <SectionHead eyebrow="Recognition" title="Trophies, certificates and fair play" />
-          <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+          <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {awards.map((a) => (
               <Reveal as="li" key={a.t} className="border-t border-line pt-5">
                 <p className="text-[17px] font-semibold text-ink">{a.t}</p>
