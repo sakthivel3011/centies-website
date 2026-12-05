@@ -243,11 +243,11 @@ export function SiteHeader() {
           )}
         </nav>
 
-        {/* Over the home banner (wide screens) it sits on a small white pill like the menu, since the picture's navy can run
-            behind it */}
+        {/* No background of its own. Over the home banner (wide screens) the picture's navy runs behind it, so the text is
+            white there (gold on hover) to stay readable */}
         <a
           href={REGISTER_URL}
-          className={`${btn("primary")} ml-auto lg:ml-4 ${clear ? "lg:rounded-full lg:bg-white/80 lg:px-4 lg:shadow-sm lg:ring-1 lg:ring-black/5 lg:backdrop-blur" : ""}`}
+          className={`${btn("primary")} ml-auto lg:ml-4 ${clear ? "lg:text-white lg:hover:text-gold-300 lg:focus-visible:ring-white/40" : ""}`}
         >
           <IconFire />
           Register

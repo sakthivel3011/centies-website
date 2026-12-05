@@ -19,14 +19,14 @@ export function HomePage() {
   const leaders = titleLeaders(LATEST, 3);
   return (
     <>
-      {/* Hero — "bgn2" artwork (December 2026, PNG for review; to be made WebP once approved): athletes on navy on the
+      {/* Hero — "bgn2" artwork (December 2026, approved; WebP made from assets-src/bg/bgn2.png): athletes on navy on the
           right, light space on the left for the copy. From 1024px the whole picture shows (full height, on the right,
           nothing trimmed); the room to its left is the picture's own pale blue and its left edge fades in, so there is no
-          join. Phones and tablets: the picture covers the banner as before. Earlier pictures: /images/bg/bgn1.png, and
+          join. Phones and tablets: the picture covers the banner as before. Earlier pictures: assets-src/bg/bgn1.png, and
           /images/bg/1.webp with srcSet="/images/bg/1-sm.webp 768w, /images/bg/1-md.webp 1280w, /images/bg/1.webp 2172w" */}
       <section className="relative isolate overflow-hidden bg-white pt-16 text-royal-900 lg:bg-[linear-gradient(180deg,#dcebfe_0%,#e6f0fe_60%,#c8e2fd_100%)] lg:pt-[72px]">
         <img
-          src="/images/bg/bgn2.png"
+          src="/images/bg/bgn2.webp"
           width={1672}
           height={941}
           alt=""

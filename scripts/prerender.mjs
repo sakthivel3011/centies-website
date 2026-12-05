@@ -19,10 +19,9 @@ const fontPreloads = [/^inter-latin-wght-normal-.*\.woff2$/, /^barlow-condensed-
   .filter(Boolean)
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`);
 
-// Largest image on the page (the home hero photo) is fetched immediately.
-const PAGE_PRELOADS = {
-  "/": `<link rel="preload" as="image" href="/images/bg/1.webp" imagesrcset="/images/bg/1-sm.webp 768w, /images/bg/1-md.webp 1280w, /images/bg/1.webp 2172w" imagesizes="100vw" fetchpriority="high" />`,
-};
+// Images to fetch before the page's CSS and scripts. None needed now: React already adds a preload for the home banner
+// (its <img fetchPriority="high">), so listing it here too would only repeat it.
+const PAGE_PRELOADS = {};
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 const titles = new Map();
