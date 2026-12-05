@@ -1,5 +1,5 @@
 import { useEffect, type ComponentType } from "react";
-import { Outlet, ScrollRestoration, useLocation, useMatches, useNavigation, type Params, type RouteObject } from "react-router";
+import { Outlet, redirect, ScrollRestoration, useLocation, useMatches, useNavigation, type Params, type RouteObject } from "react-router";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import { LoadingScreen } from "./components/LoadingScreen";
@@ -101,15 +101,21 @@ export const routes: RouteObject[] = [
       { path: "/", lazy: page(home, "HomePage"), handle: { meta: { title: "Home", description: "CENTIES — the Coimbatore, Erode, Nilgiris and Tiruppur District Inter Engineering Sports Championship. 16th edition in 2027 with 25 events." } } },
       { path: "/about", lazy: page(about, "AboutPage"), handle: { meta: { title: "About CENTIES", description: "How CENTIES began in 2009, how the championship has grown since 2010, and what it stands for." } } },
       { path: "/about/office-bearers", lazy: page(about, "OfficeBearersPage"), handle: { meta: { title: "Office bearers", description: "The executive committee leading the CENTIES Association." } } },
-      { path: "/championship", lazy: page(() => import("./pages/ChampionshipPage"), "ChampionshipPage"), handle: { meta: { title: "16th CENTIES Championship 2027", description: "Events, registration fee and how to register your college for the 16th CENTIES Championship 2027." } } },
+      // The 2027 Championship page moved to /championship/fee (December 2026); the server redirects too (public/_redirects).
+      { path: "/championship", loader: () => redirect("/championship/fee") },
+      { path: "/championship/fee", lazy: page(() => import("./pages/ChampionshipPage"), "ChampionshipPage"), handle: { meta: { title: "16th CENTIES Championship 2027", description: "How to register your college for the 16th CENTIES Championship 2027, and the registration fee." } } },
+      { path: "/championship/grants", lazy: page(() => import("./pages/GrantsPage"), "GrantsPage"), handle: { meta: { title: "Grants", description: "The grant the CENTIES Association gives the host college for organising each event of the 16th CENTIES Championship 2027." } } },
+      // Short address for the grants page; the server redirects too (public/_redirects).
+      { path: "/grants", loader: () => redirect("/championship/grants") },
+      { path: "/championship/events", lazy: page(() => import("./pages/EventsPage"), "EventsPage"), handle: { meta: { title: "Events", description: "The 25 events of the 16th CENTIES Championship 2027 for men and women, with venues, event dates and player entry last dates." } } },
       { path: "/championship/results", lazy: page(() => import("./pages/ResultsPage"), "ResultsPage"), handle: { meta: { title: "Results", description: "CENTIES champions and official results from every edition since 2010." } } },
       { path: "/championship/organizers", lazy: page(archive, "OrganizersPage"), handle: { meta: { title: "Organisers", description: "Engineering colleges that have hosted CENTIES events since 2010." } } },
       { path: "/championship/sponsors", lazy: page(archive, "SponsorsPage"), handle: { meta: { title: "Sponsors", description: "Trophy sponsors who support the CENTIES Championship." } } },
       { path: "/championship/rules", lazy: page(() => import("./pages/RulesPage"), "RulesPage"), handle: { meta: { title: "Rules & regulations", description: "Eligibility, protests and the general rules for every CENTIES event." } } },
-      { path: "/championship/grants", lazy: page(archive, "GrantsPage"), handle: { meta: { title: "Awards & grants", description: "Trophies, certificates and the Fair Play Award at the CENTIES Championship." } } },
+      { path: "/championship/awards", lazy: page(archive, "AwardsPage"), handle: { meta: { title: "Awards", description: "Trophies, certificates and E-Certificates at the CENTIES Championship." } } },
       { path: "/gallery", lazy: page(gallery, "GalleryPage"), handle: { meta: { title: "Gallery", description: "Photos from CENTIES championships — matches, ceremonies and champions." } } },
       { path: "/gallery/:album", lazy: page(gallery, "AlbumPage"), handle: { meta: albumMeta } },
-      { path: "/downloads", lazy: page(() => import("./pages/DownloadsPage"), "DownloadsPage"), handle: { meta: { title: "Downloads", description: "Forms, fixtures, score sheets, results and sponsor lists for the CENTIES Championship." } } },
+      { path: "/downloads", lazy: page(() => import("./pages/DownloadsPage"), "DownloadsPage"), handle: { meta: { title: "Downloads", description: "Forms, knockout fixtures and score sheets for the CENTIES Championship." } } },
       { path: "/downloads/:category", lazy: page(() => import("./pages/DownloadsPage"), "DownloadsPage"), handle: { meta: downloadsMeta } },
       { path: "/contact", lazy: page(() => import("./pages/ContactPage"), "ContactPage"), handle: { meta: { title: "Contact", description: "Phone, email and address of the CENTIES Association, Coimbatore." } } },
       { path: "/terms", lazy: page(legal, "TermsPage"), handle: { meta: { title: "Terms of Service", description: "The terms for using the CENTIES Association website and its downloads." } } },
@@ -128,12 +134,14 @@ export function staticPaths() {
     "/",
     "/about",
     "/about/office-bearers",
-    "/championship",
+    "/championship/fee",
+    "/championship/grants",
+    "/championship/events",
     "/championship/results",
     "/championship/organizers",
     "/championship/sponsors",
     "/championship/rules",
-    "/championship/grants",
+    "/championship/awards",
     "/gallery",
     ...ALBUMS.map((a) => `/gallery/${a.slug}`),
     "/downloads",

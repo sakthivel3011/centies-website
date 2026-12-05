@@ -19,18 +19,25 @@ export function HomePage() {
   const leaders = titleLeaders(LATEST, 3);
   return (
     <>
-      {/* Hero — bg 1 artwork (athletes on the right, light space on the left for the copy) */}
-      <section className="relative isolate overflow-hidden bg-white pt-16 text-royal-900 lg:pt-[72px]">
+      {/* Hero — "bgn2" artwork (December 2026, PNG for review; to be made WebP once approved): athletes on navy on the
+          right, light space on the left for the copy. From 1024px the whole picture shows (full height, on the right,
+          nothing trimmed); the room to its left is the picture's own pale blue and its left edge fades in, so there is no
+          join. Phones and tablets: the picture covers the banner as before. Earlier pictures: /images/bg/bgn1.png, and
+          /images/bg/1.webp with srcSet="/images/bg/1-sm.webp 768w, /images/bg/1-md.webp 1280w, /images/bg/1.webp 2172w" */}
+      <section className="relative isolate overflow-hidden bg-white pt-16 text-royal-900 lg:bg-[linear-gradient(180deg,#dcebfe_0%,#e6f0fe_60%,#c8e2fd_100%)] lg:pt-[72px]">
         <img
-          src="/images/bg/1.webp"
-          srcSet="/images/bg/1-sm.webp 768w, /images/bg/1-md.webp 1280w, /images/bg/1.webp 2172w"
-          sizes="100vw"
+          src="/images/bg/bgn2.png"
+          width={1672}
+          height={941}
           alt=""
           fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-left lg:object-right"
+          className="absolute inset-0 -z-20 size-full object-cover object-left lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-auto lg:max-w-none lg:[mask-image:linear-gradient(90deg,transparent,#000_14%)]"
         />
-        {/* Keeps the copy readable where it crosses the blue diagonal */}
-        <div className="absolute inset-0 -z-10 bg-white/40 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:from-30% lg:via-white/70 lg:via-50% lg:to-transparent lg:to-70%" />
+        {/* Phones and tablets: a soft white fade along the top, so the menu bar reads clearly over the picture. Not on wide
+            screens, where the picture's navy runs to the top edge untouched (the menu and Register link have their own pills). */}
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-white via-white/70 to-transparent lg:hidden" />
+        {/* Keeps the copy readable; on wide screens it fades out before the picture's blue diagonal, so the picture keeps its colours */}
+        <div className="absolute inset-0 -z-10 bg-white/40 lg:bg-transparent lg:bg-gradient-to-r lg:from-white lg:from-25% lg:via-white/60 lg:via-40% lg:to-transparent lg:to-55%" />
         <div className="mx-auto flex max-w-6xl items-center px-4 pb-16 pt-16 sm:pb-24 sm:pt-24 lg:min-h-[600px]">
           <div className="animate-rise min-w-0 max-w-2xl">
             <h1 className="font-display text-[clamp(40px,14.5vw,56px)] font-extrabold uppercase leading-[0.88] tracking-wide sm:text-[84px]">
@@ -47,8 +54,8 @@ export function HomePage() {
                 <IconFire />
                 Register your college
               </a>
-              <Link to="/championship" className={`${btn("secondary")} text-base`}>
-                2027 events &amp; fee
+              <Link to="/championship/fee" className={`${btn("secondary")} text-base`}>
+                2027 fee
                 <IconNext />
               </Link>
             </div>
@@ -108,18 +115,15 @@ export function HomePage() {
       <section className="relative isolate overflow-clip border-t border-line py-24">
         <Decor name="comet" from="xl" className="-left-36 top-8 w-[220px] min-[1360px]:-left-28" />
         <div className="mx-auto max-w-6xl px-4">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
-            <div>
-              <SectionHead
-                eyebrow={`${SPORTS.length} sports · ${EVENTS.M.length + EVENTS.W.length} events`}
-                title="The sports of CENTIES"
-                intro={`${EVENTS.M.length} events for men, ${EVENTS.W.length} for women. Enter as many as you like.`}
-              />
-              <ButtonLink to="/championship/rules" variant="secondary" size="sm" className="mt-6">
-                Rules
-              </ButtonLink>
-            </div>
-            <img data-aos="zoom-in" src="/images/decor/players.webp" alt="" width={735} height={420} loading="lazy" decoding="async" className="aspect-[7/4] w-full rounded-xl object-cover" />
+          <div>
+            <SectionHead
+              eyebrow={`${SPORTS.length} sports · ${EVENTS.M.length + EVENTS.W.length} events`}
+              title="The sports of CENTIES"
+              intro={`${EVENTS.M.length} events for men, ${EVENTS.W.length} for women. Enter as many as you like.`}
+            />
+            <ButtonLink to="/championship/rules" variant="secondary" size="sm" className="mt-6">
+              Rules
+            </ButtonLink>
           </div>
           {/* Every sport at a glance: small illustration, name, and who plays it */}
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

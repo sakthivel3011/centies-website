@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { Link } from "react-router";
 import { EDITIONS, NOT_HELD } from "../content/history";
 import { OPEN_TROPHIES, TROPHY_SPONSORS } from "../content/sponsors";
 import { GENDER_LABEL, type Gender } from "../content/sports";
@@ -21,7 +22,7 @@ export function OrganizersPage() {
         title="Organisers"
         intro="The member colleges that have hosted CENTIES since 2010."
         crumbs={[
-          { to: "/championship", label: "Championship" },
+          { to: "/championship/fee", label: "Championship" },
           { to: "/championship/organizers", label: "Organisers" },
         ]}
       />
@@ -117,7 +118,7 @@ export function SponsorsPage() {
         title="Sponsors"
         intro="The people and institutions behind CENTIES trophies."
         crumbs={[
-          { to: "/championship", label: "Championship" },
+          { to: "/championship/fee", label: "Championship" },
           { to: "/championship/sponsors", label: "Sponsors" },
         ]}
       />
@@ -194,12 +195,11 @@ export function SponsorsPage() {
   );
 }
 
-export function GrantsPage() {
+export function AwardsPage() {
   const awards = [
     { t: "Winner & runner-up trophies", d: "Rolling trophies and certificates for the winners and runners-up of every men’s and women’s event, sponsored by member colleges and well-wishers." },
     { t: "Certificates for 3rd and 4th", d: "The teams in third and fourth place receive certificates." },
     { t: "E-Certificates for every player", d: "All other participants receive an E-Certificate for taking part, which they can download and verify online." },
-    { t: "Fair Play Award", d: "Given to an institution for on-field behaviour and punctuality of its players, team managers and coaches." },
   ];
   return (
     <>
@@ -208,15 +208,15 @@ export function GrantsPage() {
         title="Awards"
         intro="How CENTIES rewards its champions."
         crumbs={[
-          { to: "/championship", label: "Championship" },
-          { to: "/championship/grants", label: "Awards" },
+          { to: "/championship/fee", label: "Championship" },
+          { to: "/championship/awards", label: "Awards" },
         ]}
       />
       <section className="relative isolate overflow-clip">
         <Decor name="ribbon" className="-right-20 top-10 w-[300px]" />
         <div className="mx-auto max-w-6xl px-4 py-20">
-          <SectionHead eyebrow="Recognition" title="Trophies, certificates and fair play" />
-          <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          <SectionHead eyebrow="Recognition" title="Trophies and certificates" />
+          <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
             {awards.map((a) => (
               <Reveal as="li" key={a.t} className="border-t border-line pt-5">
                 <p className="text-[17px] font-semibold text-ink">{a.t}</p>
@@ -225,9 +225,13 @@ export function GrantsPage() {
             ))}
           </ul>
           <div className="mt-12 rounded-xl border border-line p-6">
-            <p className="font-semibold text-ink">Grants and prize details for 2027</p>
+            <p className="font-semibold text-ink">Grants for 2027</p>
             <p className="mt-1 text-[14.5px] text-muted">
-              Financial grants and any prize money for the 16th CENTIES Championship will be announced by the Executive Committee. Registered colleges will be informed by email.
+              The grant for organising each event of the 16th CENTIES Championship is on the{" "}
+              <Link to="/championship/grants" className="font-semibold text-royal-700 hover:underline">
+                Grants
+              </Link>{" "}
+              page. Any prize money will be announced by the Executive Committee.
             </p>
           </div>
         </div>

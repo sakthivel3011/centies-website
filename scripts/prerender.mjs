@@ -45,7 +45,7 @@ function structuredData(path) {
     );
   }
   // A SportsEvent is only published once real dates are set in src/content/event.ts.
-  if ((path === "/" || path === "/championship") && EVENT.startDate) {
+  if ((path === "/" || path === "/championship/fee") && EVENT.startDate) {
     out.push(
       jsonLd({
         "@context": "https://schema.org",
@@ -61,7 +61,7 @@ function structuredData(path) {
           address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
         },
         organizer: { "@type": "SportsOrganization", name: ORG.name, url: site + "/" },
-        url: site + "/championship",
+        url: site + "/championship/fee",
       }),
     );
   }

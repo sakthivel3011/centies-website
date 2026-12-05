@@ -6,9 +6,10 @@ export const ORG = {
   email: "info@centies.in",
   /** Both CENTIES addresses, shown together wherever the office contact is listed (the old Gmail address is no longer used). */
   emails: ["info@centies.in", "support@centies.in"],
-  phone: "+91 98424 11828",
-  phoneHref: "tel:+919842411828",
-  whatsappHref: "https://wa.me/919842411828",
+  /** The official CENTIES phone number (from December 2026). */
+  phone: "+91 73972 51828",
+  phoneHref: "tel:+917397251828",
+  whatsappHref: "https://wa.me/917397251828",
   address: ["4/24 Kendapalayam, Tekkampatti (Post)", "Seeliyur (Via), Coimbatore 641 113"],
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Kendapalayam%2C+Tekkampatti%2C+Seeliyur%2C+Coimbatore+641113",
   hours: "Mon – Fri, 9 AM – 5 PM IST",
@@ -21,13 +22,15 @@ export const WEBSITE_SUPPORT = {
   phoneHref: "tel:+918925490989",
   emails: ["info@updone.in", "hello@mendsolution.in"],
   hours: "Available 24 hours",
-  helpsWith: "A page or download not working, the registration form, or a payment problem.",
+  helpsWith: "Website, registration or payment problems.",
 };
 
-/** Championship correspondence (from the 16th CENTIES Championship 2026 registration form). */
+/** Championship correspondence (from the 16th CENTIES Championship 2027 registration form). */
 export const SECRETARY = {
   name: "Dr. R. Jeyaraman",
   role: "Secretary, CENTIES · Director of Physical Education",
+  /** Shorter line for the /contact page (no DPE title or address there, as requested). */
+  shortRole: "Secretary, CENTIES",
   address: ["E6 Staff Quarters, Kongu Engineering College", "Perundurai, Erode"],
 };
 

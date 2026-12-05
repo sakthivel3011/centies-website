@@ -33,23 +33,13 @@ export function ContactPage() {
               <p className="mt-3 flex items-center gap-2 text-[14.5px] text-ink/85">
                 <Icon name="clock" className="size-4 text-royal-600" /> {ORG.hours}
               </p>
-              <div className="mt-auto pt-5">
-                <a href={ORG.mapsHref} target="_blank" rel="noopener noreferrer" className={btn("secondary", "sm")}>
-                  Open in Google Maps <Icon name="external" className="size-3.5" />
-                </a>
-              </div>
             </Reveal>
             <Reveal as="li" className="flex flex-col rounded-xl border border-line bg-white p-6">
               <p className="flex items-center gap-2 text-[13px] font-semibold text-muted">
                 <Icon name="mail" className="size-[18px] text-royal-600" /> Championship correspondence
               </p>
               <p className="mt-2 text-[15.5px] font-semibold text-ink">{SECRETARY.name}</p>
-              <p className="text-[14px] text-muted">{SECRETARY.role}</p>
-              <address className="mt-2 not-italic text-[15px] leading-relaxed text-ink/85">
-                {SECRETARY.address[0]}
-                <br />
-                {SECRETARY.address[1]}
-              </address>
+              <p className="text-[14px] text-muted">{SECRETARY.shortRole}</p>
               <p className="mt-3 text-[14.5px] leading-6">
                 <a href={ORG.phoneHref} className="font-medium text-ink hover:text-royal-700">
                   {ORG.phone}
@@ -83,9 +73,6 @@ export function ContactPage() {
                     </a>
                   </span>
                 ))}
-              </p>
-              <p className="mt-4 inline-flex items-center gap-1.5 self-start rounded-full bg-ok-50 px-2.5 py-1 text-[12.5px] font-semibold text-ok">
-                <Icon name="clock" className="size-3.5" /> {WEBSITE_SUPPORT.hours}
               </p>
             </Reveal>
           </ul>

@@ -23,7 +23,7 @@ const ALL: Record<string, Sport> = {
   chess: { code: "chess", name: "Chess", format: "Swiss system, team event", squad: "Max 5 players", max: 5 },
   cricket: { code: "cricket", name: "Cricket", format: "T20 rules", squad: "Max 16 players", max: 16 },
   football: { code: "football", name: "Football", format: "30–10–30 min, penalty shootout if tied", squad: "Max 20 players", max: 20 },
-  "football-five": { code: "football-five", name: "5-a-side Football", format: "12–5–12 min, penalty shootout if tied", squad: "Max 10 players", max: 10 },
+  "football-five": { code: "football-five", name: "5-A-side Football", format: "12–5–12 min, penalty shootout if tied", squad: "Max 10 players", max: 10 },
   handball: { code: "handball", name: "Handball", format: "20–10–20 min", squad: "Max 14 players", max: 14 },
   hockey: { code: "hockey", name: "Hockey", format: "30–10–30 min, penalty shootout if tied", squad: "Max 18 players", max: 18 },
   kabaddi: { code: "kabaddi", name: "Kabaddi", format: "20–5–20 min", squad: "Max 14 players", max: 14 },
@@ -51,13 +51,28 @@ export function maxPlayersLabel(sport: Sport) {
   return sport.needsCount ? "Max 3 + 2 reserves" : sport.squad;
 }
 
-/** Events for the 16th CENTIES Championship 2027 (14 men + 11 women), in the order of the paper form; 5-a-side Football (women) added in the updated 2027 rules. */
+/** Events for the 16th CENTIES Championship 2027 (14 men + 11 women), in the order of the paper form; 5-A-side Football (women) added in the updated 2027 rules. */
 export const EVENTS: Record<Gender, Sport[]> = {
   M: ["athletics", "badminton", "ball-badminton", "basketball", "chess", "cricket", "football", "handball", "hockey", "kabaddi", "kho-kho", "table-tennis", "tennis", "volleyball"].map((c) => ALL[c]),
   W: ["athletics", "badminton", "ball-badminton", "basketball", "chess", "football-five", "kabaddi", "kho-kho", "table-tennis", "throwball", "volleyball"].map((c) => ALL[c]),
 };
 
 export const MAX_TEAMS = EVENTS.M.length + EVENTS.W.length;
+
+export type AthleticEvent = { code: string; name: string };
+
+/** The athletics events (Track / Field / Relays), the same list as the registration site's Athletic Entry Form
+ *  (form/shared/sports.ts ATHLETIC_GROUPS): change both together. */
+export const ATHLETIC_GROUPS: { key: string; label: string; events: AthleticEvent[] }[] = [
+  { key: "track", label: "Track", events: [{ code: "100m", name: "100 m" }, { code: "400m", name: "400 m" }, { code: "800m", name: "800 m" }, { code: "1500m", name: "1500 m" }, { code: "5000m", name: "5000 m" }] },
+  {
+    key: "field",
+    label: "Field",
+    events: [{ code: "long-jump", name: "Long Jump" }, { code: "triple-jump", name: "Triple Jump" }, { code: "shot-put", name: "Shot Put" }, { code: "javelin", name: "Javelin Throw" }, { code: "discus", name: "Discus Throw" }],
+  },
+  { key: "relay", label: "Relays", events: [{ code: "4x100", name: "4 × 100 m Relay" }, { code: "4x400", name: "4 × 400 m Relay" }] },
+];
+export const ATHLETIC_EVENTS: AthleticEvent[] = ATHLETIC_GROUPS.flatMap((g) => g.events);
 
 export const GENDER_LABEL: Record<Gender, string> = { M: "Men", W: "Women" };
 

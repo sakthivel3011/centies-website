@@ -14,13 +14,16 @@ export const DOCS = downloadsJson as Doc[];
 export const ALBUM_COVER: Record<string, number> = { "centies-2018": 5, "centies-2019": 4, "centies-2020-men": 1, "centies-2020-women": 13 };
 
 export const DOC_CATEGORIES: { key: DocCategory; label: string; blurb: string }[] = [
-  { key: "forms", label: "Forms", blurb: "Rules, organiser booklet and report form." },
+  { key: "forms", label: "Forms", blurb: "Rules, registration fee, venues, organiser booklet and report form." },
   { key: "knockout", label: "Knockout fixtures", blurb: "Blank knockout brackets for 4 to 64 teams." },
   { key: "score-sheets", label: "Score sheets", blurb: "Official match recording sheets for officials and scorers." },
-  { key: "results", label: "Results", blurb: "Official results of every championship since 2010." },
-  { key: "organizers", label: "Organisers", blurb: "Hosting colleges and events for each year." },
-  { key: "sponsors", label: "Sponsors", blurb: "Trophy sponsors for men’s and women’s events." },
 ];
+
+/**
+ * The documents listed on the Downloads page. Results, organiser and sponsor PDFs are not listed there (removed on
+ * request, December 2026); they stay in downloads.json for the /championship/results, /organizers and /sponsors pages.
+ */
+export const DOWNLOADS = DOCS.filter((d) => DOC_CATEGORIES.some((c) => c.key === d.category));
 
 /** Old site paths (/downloads/score-sheets, /downloads/knockout …) map onto these keys. League fixtures were removed: their old link opens the knockout fixtures. */
 export const DOC_ALIASES: Record<string, DocCategory> = { "score-sheet": "score-sheets", fixtures: "knockout", league: "knockout" };

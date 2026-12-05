@@ -1,3 +1,8 @@
 # Redirects on Cloudflare (same as the old vercel.json). Copied into dist/ by the build.
 /downloads/score-sheet /downloads/score-sheets 301
 /downloads/league /downloads/knockout 301
+/downloads/results /championship/results 301
+/downloads/organizers /championship/organizers 301
+/downloads/sponsors /championship/sponsors 301
+/championship /championship/fee 301
+/grants /championship/grants 301

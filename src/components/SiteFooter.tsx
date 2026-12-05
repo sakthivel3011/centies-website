@@ -6,7 +6,8 @@ const COLUMNS = [
   {
     title: "Championship",
     links: [
-      ["/championship", "2027 Championship"],
+      ["/championship/fee", "Fee"],
+      ["/championship/grants", "Grants"],
       ["/championship/rules", "Rules & regulations"],
       ["/championship/organizers", "Organisers"],
       ["/championship/sponsors", "Sponsors"],
@@ -26,7 +27,7 @@ const COLUMNS = [
   {
     title: "Support",
     links: [
-      ["/contact", "Contact"],
+      ["/contact", "Contact Details"],
       ["/support", "Support page"],
     ],
   },
@@ -46,8 +47,14 @@ export function SiteFooter() {
             <img src="/images/logo/centies-logo-96.webp" alt="" width={40} height={40} className="size-10" loading="lazy" />
             <span className="font-display text-[22px] font-extrabold tracking-wide text-white">CENTIES</span>
           </Link>
-          <p className="mx-auto mt-4 max-w-xs leading-relaxed sm:mx-0">{ORG.fullName}.</p>
-          <p className="mx-auto mt-3 max-w-xs leading-relaxed sm:mx-0">{ORG.address[1]}</p>
+          {/* Same as the registration site: the TN Reg. No. under the logo, the official phone number under it; the
+              address sits in the Support column */}
+          <p className="mt-3 text-[13px] text-white/60">{ORG.regNo}</p>
+          <p className="mt-1 text-[13px]">
+            <a href={ORG.phoneHref} className="inline-block py-1 text-white/80 transition-colors hover:text-white sm:py-0">
+              Phone: {ORG.phone}
+            </a>
+          </p>
         </div>
         {COLUMNS.map((c) => (
           <nav key={c.title} aria-label={c.title} className="min-w-0">
@@ -61,6 +68,9 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              {c.title === "Support" && (
+                <li className="mx-auto max-w-xs leading-relaxed sm:mx-0">{ORG.address.join(", ")}</li>
+              )}
             </ul>
           </nav>
         ))}
@@ -68,7 +78,6 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-x-6 gap-y-1.5 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 text-center text-[13px] text-white/60 sm:flex-row sm:flex-wrap sm:justify-between sm:text-left">
           <p suppressHydrationWarning>© 2009 – {new Date().getFullYear()} CENTIES Association. All rights reserved.</p>
-          <p>{ORG.regNo}</p>
           {/* Site credit: a plain link to the developer's website (no hover effect), the same as the registration site */}
           <p>
             <a href="https://mendsolution.in/" target="_blank" rel="noopener" className="inline-block py-1 sm:py-0">

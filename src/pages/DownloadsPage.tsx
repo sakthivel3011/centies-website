@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
-import { DOC_ALIASES, DOC_CATEGORIES, DOCS, fileSize, type DocCategory } from "../content/data";
+import { DOC_ALIASES, DOC_CATEGORIES, DOCS, DOWNLOADS, fileSize, type DocCategory } from "../content/data";
 import { btn, Decor, DocRow, Icon, PageHero } from "../components/ui";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -69,7 +69,7 @@ export function DownloadsPage() {
 
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return DOCS.filter((d) => (!category || d.category === category) && words.every((w) => `${d.title} ${d.category} ${d.year ?? ""}`.toLowerCase().includes(w)));
+    return DOWNLOADS.filter((d) => (!category || d.category === category) && words.every((w) => `${d.title} ${d.category} ${d.year ?? ""}`.toLowerCase().includes(w)));
   }, [category, q]);
 
   if (!valid) return <NotFoundPage />;
@@ -81,7 +81,7 @@ export function DownloadsPage() {
       <PageHero
         eyebrow="Downloads"
         title={current ? current.label : "Downloads"}
-        intro={current ? current.blurb : `All ${DOCS.length} official CENTIES documents in one place.`}
+        intro={current ? current.blurb : `All ${DOWNLOADS.length} official CENTIES documents in one place.`}
         crumbs={[{ to: "/downloads", label: "Downloads" }, ...(current ? [{ to: `/downloads/${current.key}`, label: current.label }] : [])]}
       />
       <section className="relative isolate overflow-clip">
@@ -94,7 +94,7 @@ export function DownloadsPage() {
                   to="/downloads"
                   className={`inline-flex h-8 items-center rounded-full px-3.5 text-[13px] font-medium ring-1 ring-inset transition-colors ${!category ? "bg-royal-700 text-white ring-royal-700" : "bg-white text-ink/80 ring-line hover:bg-surface"}`}
                 >
-                  All <span className={`ml-1.5 ${!category ? "text-white/75" : "text-muted"}`}>{DOCS.length}</span>
+                  All <span className={`ml-1.5 ${!category ? "text-white/75" : "text-muted"}`}>{DOWNLOADS.length}</span>
                 </Link>
               </li>
               {DOC_CATEGORIES.map((c) => (
@@ -103,7 +103,7 @@ export function DownloadsPage() {
                     to={`/downloads/${c.key}`}
                     className={`inline-flex h-8 items-center rounded-full px-3.5 text-[13px] font-medium ring-1 ring-inset transition-colors ${category === c.key ? "bg-royal-700 text-white ring-royal-700" : "bg-white text-ink/80 ring-line hover:bg-surface"}`}
                   >
-                    {c.label} <span className={`ml-1.5 ${category === c.key ? "text-white/75" : "text-muted"}`}>{DOCS.filter((d) => d.category === c.key).length}</span>
+                    {c.label} <span className={`ml-1.5 ${category === c.key ? "text-white/75" : "text-muted"}`}>{DOWNLOADS.filter((d) => d.category === c.key).length}</span>
                   </Link>
                 </li>
               ))}
@@ -116,7 +116,7 @@ export function DownloadsPage() {
             </div>
           )}
 
-          <div className="mt-8 flex items-center gap-2.5 rounded-lg border border-line bg-white px-3.5 focus-within:border-royal-500 focus-within:ring-4 focus-within:ring-royal-100">
+          <div className="mt-8 flex items-center gap-2.5 rounded-lg border border-line bg-white px-3.5">
             <Icon name="search" className="size-[18px] text-muted" />
             <label htmlFor="doc-search" className="sr-only">
               Search documents
@@ -126,8 +126,10 @@ export function DownloadsPage() {
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search, e.g. “2019 results”, “football”, “rules”"
+              placeholder="Search, e.g. “football”, “rules”, “16 teams”"
               className="h-11 flex-1 bg-transparent text-[15px] outline-none placeholder:text-slate-500"
+              // No blue focus line around the search box (requested); the global :focus-visible outline would beat the class.
+              style={{ outline: "none" }}
             />
           </div>
 

@@ -124,8 +124,8 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: { eyebrow:
                   Home
                 </Link>
               </li>
-              {crumbs.map((c) => (
-                <li key={c.to} className="flex items-center gap-1.5">
+              {crumbs.map((c, i) => (
+                <li key={`${i}-${c.to}`} className="flex items-center gap-1.5">
                   <span aria-hidden>/</span>
                   <Link to={c.to} className="hover:text-white">
                     {c.label}

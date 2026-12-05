@@ -21,13 +21,14 @@ npm run preview    # serve dist/ with the production security headers on :4174
 |---|---|
 | `/` | Hero artwork, stats, story, 15 sports, 2020 champions, albums |
 | `/about`, `/about/office-bearers` | Origin story, values, milestones; executive committee |
-| `/championship` | 2026 events (14 men + 10 women), fee slabs, how to register |
+| `/championship/fee` | How to register (four steps) and the fee slabs (`/championship` redirects here) |
+| `/championship/events` | The 2027 events (14 men + 11 women) and the venues table with dates (`src/content/venues.ts`) |
 | `/championship/results` | 2020 champions table (men/women) + result PDFs 2010–2020 |
 | `/championship/organizers` | Host colleges and participation for every year 2010–2020 + PDFs |
-| `/championship/sponsors`, `/championship/grants` | Trophy sponsors; trophies, certificates, Fair Play Award |
+| `/championship/sponsors`, `/championship/awards` | Trophy sponsors; trophies and certificates |
 | `/championship/rules` | 14 general rules + system of play for every sport (men and women) |
 | `/gallery`, `/gallery/:album` | 4 albums, 65 photos, full-screen viewer (keyboard + swipe) |
-| `/downloads`, `/downloads/:category` | 96 files with search, categories and a “how many teams?” fixture finder |
+| `/downloads`, `/downloads/:category` | Forms, knockout fixtures and score sheets, with search, categories and a “how many teams?” fixture finder (results, organiser and sponsor PDFs are only on their /championship pages) |
 | `/contact` | Phone, WhatsApp, email, office address & hours, Secretary’s address |
 | `/terms`, `/privacy`, `/cookie-policy`, `/security`, `/support` | Legal and help pages for this website (left sidebar with “On this page” links). The registration site has its own. |
 

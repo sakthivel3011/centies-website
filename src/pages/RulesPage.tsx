@@ -9,7 +9,7 @@ export function RulesPage() {
         title="Rules & regulations"
         intro="Mandatory guidelines for all participating institutions and athletes."
         crumbs={[
-          { to: "/championship", label: "Championship" },
+          { to: "/championship/fee", label: "Championship" },
           { to: "/championship/rules", label: "Rules" },
         ]}
       />

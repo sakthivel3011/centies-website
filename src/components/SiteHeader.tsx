@@ -20,12 +20,13 @@ export const NAV: (Item | Group)[] = [
     label: "Championship",
     base: "/championship",
     items: [
-      { to: "/championship", label: "2027 Championship", desc: "Events, fee and registration" },
+      { to: "/championship/fee", label: "Fee", desc: "How to register and the fee" },
+      { to: "/championship/grants", label: "Grants", desc: "Grant for hosting each event" },
       { to: "/championship/results", label: "Results", desc: "Champions since 2010" },
       { to: "/championship/rules", label: "Rules & regulations", desc: "Eligibility and general rules" },
       { to: "/championship/organizers", label: "Organisers", desc: "Host colleges by year" },
       { to: "/championship/sponsors", label: "Sponsors", desc: "Trophy sponsors" },
-      { to: "/championship/grants", label: "Awards", desc: "Trophies and Fair Play Award" },
+      { to: "/championship/awards", label: "Awards", desc: "Trophies and certificates" },
     ],
   },
   { to: "/gallery", label: "Gallery" },
@@ -242,9 +243,13 @@ export function SiteHeader() {
           )}
         </nav>
 
-        {/* Over the dark artwork of the home hero (wide screens) the link is white, like on the dark page banners */}
-        <a href={REGISTER_URL} className={`${btn("primary")} ml-auto lg:ml-4 ${clear ? "lg:text-white lg:hover:text-gold-300" : ""}`}>
-          <IconFire className={clear ? "text-flame-500 lg:text-gold-400" : undefined} />
+        {/* Over the home banner (wide screens) it sits on a small white pill like the menu, since the picture's navy can run
+            behind it */}
+        <a
+          href={REGISTER_URL}
+          className={`${btn("primary")} ml-auto lg:ml-4 ${clear ? "lg:rounded-full lg:bg-white/80 lg:px-4 lg:shadow-sm lg:ring-1 lg:ring-black/5 lg:backdrop-blur" : ""}`}
+        >
+          <IconFire />
           Register
         </a>
         <button type="button" onClick={() => setMenu(true)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-surface lg:hidden" aria-label="Open menu" aria-expanded={menu}>

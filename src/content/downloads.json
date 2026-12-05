@@ -225,6 +225,30 @@
  },
  {
   "category": "forms",
+  "title": "Registration fee \u2014 16th CENTIES Championship 2027",
+  "file": "/docs/forms/16th-CENTIES-Championship-2027-Registration-Fee.pdf",
+  "bytes": 319244,
+  "type": "PDF",
+  "note": "Official fee for the number of teams entered, with the CENTIES seal"
+ },
+ {
+  "category": "forms",
+  "title": "Venues (Men) \u2014 16th CENTIES Championship 2027",
+  "file": "/docs/forms/16th-CENTIES-Championship-2027-Venues-Men.pdf",
+  "bytes": 607887,
+  "type": "PDF",
+  "note": "Venue, event date and player entry last date for every men\u2019s event"
+ },
+ {
+  "category": "forms",
+  "title": "Venues (Women) \u2014 16th CENTIES Championship 2027",
+  "file": "/docs/forms/16th-CENTIES-Championship-2027-Venues-Women.pdf",
+  "bytes": 594057,
+  "type": "PDF",
+  "note": "Venue, event date and player entry last date for every women\u2019s event"
+ },
+ {
+  "category": "forms",
   "title": "Organiser booklet",
   "file": "/docs/forms/organiser-booklet.pdf",
   "bytes": 593242,

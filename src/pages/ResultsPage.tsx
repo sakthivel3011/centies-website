@@ -32,7 +32,7 @@ export function ResultsPage() {
         title="Results"
         intro="Official results of every edition since 2010."
         crumbs={[
-          { to: "/championship", label: "Championship" },
+          { to: "/championship/fee", label: "Championship" },
           { to: "/championship/results", label: "Results" },
         ]}
       />
