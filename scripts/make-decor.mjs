@@ -4,7 +4,7 @@
 // To change a piece of artwork, put its original in assets-src/bg/ under the name below and run this script.
 //  - 3, 4, 6 and 9–15: the plain background is removed ("colour to alpha"), so on white they look identical
 //    but they can sit over other things; then trimmed to the artwork.
-//  - 7, 8: full illustrations, just converted to WebP.
+//  - 7: full illustration, just converted to WebP.
 import sharp from "sharp";
 import { existsSync, mkdirSync } from "node:fs";
 
@@ -51,7 +51,6 @@ const JOBS = [
   ["4.webp", "wave", toAlpha],
   ["6.jpg", "ribbon", toAlpha],
   ["7.jpg", "pattern", convert],
-  ["8.jpg", "players", convert],
   ["9.jpg", "flow", toAlpha],
   ["10.jpg", "arrow", toAlpha],
   ["11.jpg", "swells", toAlpha],

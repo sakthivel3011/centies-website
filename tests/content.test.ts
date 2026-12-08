@@ -32,7 +32,7 @@ describe("site content", () => {
   });
 
   it("every sport has its illustration", () => {
-    for (const s of [...EVENTS.M, ...EVENTS.W]) for (const dir of ["", "thumb/"]) expect(existsSync(pub(`images/sports/${dir}${s.code}.webp`)), dir + s.code).toBe(true);
+    for (const s of [...EVENTS.M, ...EVENTS.W]) expect(existsSync(pub(`images/sports/thumb/${s.code}.webp`)), s.code).toBe(true);
   });
 
   it("history covers 2010–2020 and 2023–2026, with a results PDF for each year up to 2025", () => {
@@ -56,7 +56,7 @@ describe("site content", () => {
   });
 
   it("hero images, icons, manifest and security.txt are present", () => {
-    for (const f of ["images/bg/1.webp", "images/bg/1-md.webp", "images/bg/1-sm.webp", "gallery/centies-2020-women/03-md.webp", "images/logo/centies-logo-96.webp", "images/logo/centies-logo-512.png", "images/og-image.jpg", ".well-known/security.txt"])
+    for (const f of ["images/bg/bgn2.webp", "images/bg/bgn2-phone.webp", "gallery/centies-2020-women/03-md.webp", "images/logo/centies-logo-96.webp", "images/logo/centies-logo-512.png", "images/og-image.jpg", ".well-known/security.txt"])
       expect(existsSync(pub(f)), f).toBe(true);
     const manifest = JSON.parse(readFileSync(pub("site.webmanifest"), "utf8")) as { icons: { src: string }[] };
     for (const i of manifest.icons) expect(existsSync(pub(i.src.slice(1))), i.src).toBe(true);

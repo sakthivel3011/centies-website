@@ -88,15 +88,7 @@ export function sportName(code: string) {
   return ALL[code]?.name ?? code;
 }
 
-/**
- * Sport illustration (transparent WebP, ≤640px) at /public/images/sports/<code>.webp.
- * To change one, replace that file — keep the same name.
- */
-export function sportImage(code: string) {
-  return `/images/sports/${code}.webp`;
-}
-
-/** Small copy for lists (shown at 44px). Made by scripts/make-small-images.mjs: run it after changing an illustration. */
+/** Sport illustration for lists (shown at 44px). Made by scripts/make-small-images.mjs from the form site's big pictures. */
 export function sportThumb(code: string) {
   return `/images/sports/thumb/${code}.webp`;
 }
