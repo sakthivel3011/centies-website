@@ -96,5 +96,7 @@ export function sportImage(code: string) {
   return `/images/sports/${code}.webp`;
 }
 
-/** Small thumbnails (lists, rules page) use the same file. */
-export const sportThumb = sportImage;
+/** Small copy for lists (shown at 44px). Made by scripts/make-small-images.mjs: run it after changing an illustration. */
+export function sportThumb(code: string) {
+  return `/images/sports/thumb/${code}.webp`;
+}

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { EVENTS, sportImage } from "../content/sports";
+import { EVENTS, sportThumb } from "../content/sports";
 import { collegeShort, LATEST, titleLeaders } from "../content/results";
 import { ALBUMS, ALBUM_COVER } from "../content/data";
 import { btn, ButtonLink, Decor, Icon, IconFire, IconNext, Reveal, SectionHead } from "../components/ui";
@@ -25,14 +25,18 @@ export function HomePage() {
           join. Phones and tablets: the picture covers the banner as before. Earlier pictures: assets-src/bg/bgn1.png, and
           /images/bg/1.webp with srcSet="/images/bg/1-sm.webp 768w, /images/bg/1-md.webp 1280w, /images/bg/1.webp 2172w" */}
       <section className="relative isolate overflow-hidden bg-white pt-16 text-royal-900 lg:bg-[linear-gradient(180deg,#dcebfe_0%,#e6f0fe_60%,#c8e2fd_100%)] lg:pt-[72px]">
-        <img
-          src="/images/bg/bgn2.webp"
-          width={1672}
-          height={941}
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-left lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-auto lg:max-w-none lg:[mask-image:linear-gradient(90deg,transparent,#000_14%)]"
-        />
+        <picture>
+          {/* Phones show only the left part of the picture, so they get just that part (24 KB, not 129 KB) */}
+          <source media="(max-width: 480px)" srcSet="/images/bg/bgn2-phone.webp" width={1003} height={941} />
+          <img
+            src="/images/bg/bgn2.webp"
+            width={1672}
+            height={941}
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 -z-20 size-full object-cover object-left lg:inset-auto lg:right-0 lg:top-0 lg:h-full lg:w-auto lg:max-w-none lg:[mask-image:linear-gradient(90deg,transparent,#000_14%)]"
+          />
+        </picture>
         {/* Phones and tablets: a soft white fade along the top, so the menu bar reads clearly over the picture. Not on wide
             screens, where the picture's navy runs to the top edge untouched (the menu and Register link have their own pills). */}
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-white via-white/70 to-transparent lg:hidden" />
@@ -45,9 +49,10 @@ export function HomePage() {
               <br />
               <span className="text-flame-500">Championship</span>
             </h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/80">
+            {/* Narrower from 1024 to 1279px, so the line ends before the picture's dark blue */}
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/80 lg:max-w-md xl:max-w-xl">
               Inter engineering sports championship of Coimbatore, Erode,
-              <br className="hidden sm:inline" /> Nilgiris &amp; Tiruppur — since 2010.
+              <br className="hidden sm:inline lg:hidden xl:inline" /> Nilgiris &amp; Tiruppur — since 2010.
             </p>
             <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2">
               <a href={REGISTER_URL} className={`${btn("primary")} text-base`}>
@@ -129,9 +134,12 @@ export function HomePage() {
           <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {SPORTS.map((s) => (
               <li key={s.code} className="flex items-center gap-2 rounded-xl border border-slate-400 bg-white p-2 sm:gap-3 sm:p-2.5" data-aos="fade-up">
-                <img src={sportImage(s.code)} alt="" loading="lazy" decoding="async" width={44} height={44} className="size-9 shrink-0 object-contain sm:size-11" />
+                <img src={sportThumb(s.code)} alt="" loading="lazy" decoding="async" width={44} height={44} className="size-9 shrink-0 object-contain sm:size-11" />
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-[14.5px]">{s.name}</span>
+                  <span className="block text-[14px] font-medium leading-snug text-ink [overflow-wrap:anywhere] sm:text-[14.5px]">
+                    {s.name}
+                    <span className="sr-only">: </span>
+                  </span>
                   <span className="block text-[12px] leading-snug text-muted sm:text-[12.5px]">{genders(s.code)}</span>
                 </span>
               </li>
@@ -158,7 +166,6 @@ export function HomePage() {
             {leaders.map((l, rank) => {
               // Places 1st, 2nd, 3rd in order (equal titles are already split by runner-up places).
               const p = PODIUM[rank];
-              const tied = leaders.some((x) => x !== l && x.titles === l.titles);
               return (
                 <Reveal as="li" key={l.college} className="relative overflow-hidden rounded-xl border border-line bg-white p-6">
                   {/* Coloured half on the right, cut on a diagonal, with fine cross lines and the place number */}
@@ -166,18 +173,17 @@ export function HomePage() {
                     aria-hidden
                     className={`absolute inset-y-0 right-0 grid w-[34%] place-items-center pl-[11%] [clip-path:polygon(34%_0,100%_0,100%_100%,0_100%)] bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.16)_0_2px,transparent_2px_11px)] ${p.panel}`}
                   >
-                    <span className="text-6xl font-extrabold leading-none tracking-tight">{rank + 1}</span>
+                    {/* Drawn with CSS: the list is already numbered, so text readers do not get "1. 1" */}
+                    <span data-place={rank + 1} className="text-6xl font-extrabold leading-none tracking-tight before:content-[attr(data-place)]" />
                   </div>
                   <div className="relative max-w-[62%]">
                     <p className={`text-[13px] font-semibold ${p.label}`}>{p.place} in team titles</p>
                     <p className="mt-3 text-4xl font-extrabold leading-none tracking-tight text-ink tabular-nums">
                       {l.titles} <span className="text-base font-normal tracking-normal text-muted">titles</span>
                     </p>
-                    {tied && (
-                      <p className="mt-1 text-[12.5px] text-muted">
-                        + {l.runners} runner-up place{l.runners === 1 ? "" : "s"}
-                      </p>
-                    )}
+                    <p className="mt-1 text-[12.5px] text-muted">
+                      + {l.runners} runner-up place{l.runners === 1 ? "" : "s"}
+                    </p>
                     <p className="mt-3 font-semibold leading-snug text-ink">{l.college}</p>
                   </div>
                 </Reveal>

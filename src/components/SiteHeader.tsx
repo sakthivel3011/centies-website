@@ -54,8 +54,9 @@ function Dropdown({ group }: { group: Group }) {
     };
   }, [open]);
 
+  // Hover opens it for a mouse only: on a touch screen a tap would count as hover + click, and open and close it at once.
   return (
-    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div ref={ref} className="relative" onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}>
       <button
         type="button"
         aria-expanded={open}
@@ -156,7 +157,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       >
         {/* Just a close button at the top, no title bar */}
         <div className="flex justify-end px-3 pt-3">
-          <button ref={closeRef} type="button" onClick={close} className="grid size-10 place-items-center rounded-lg hover:bg-surface" aria-label="Close menu">
+          <button ref={closeRef} type="button" onClick={close} className="grid size-11 place-items-center rounded-lg hover:bg-surface" aria-label="Close menu">
             <Icon name="close" />
           </button>
         </div>
@@ -252,7 +253,7 @@ export function SiteHeader() {
           <IconFire />
           Register
         </a>
-        <button type="button" onClick={() => setMenu(true)} className="grid size-10 place-items-center rounded-lg text-ink hover:bg-surface lg:hidden" aria-label="Open menu" aria-expanded={menu}>
+        <button type="button" onClick={() => setMenu(true)} className="grid size-11 place-items-center rounded-lg text-ink hover:bg-surface lg:hidden" aria-label="Open menu" aria-expanded={menu}>
           <Icon name="menu" className="size-6" />
         </button>
       </div>

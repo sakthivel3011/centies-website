@@ -4,7 +4,7 @@ import { LegalLayout } from "../components/LegalLayout";
 import { FORM_URL, REGISTER_URL, SITE_URL } from "../lib/config";
 
 /** Change this date whenever the wording of these pages changes. */
-const UPDATED = "20 November 2026";
+const UPDATED = "7 December 2026";
 
 const host = (url: string) => new URL(url).host;
 const Office = () => (
@@ -45,7 +45,7 @@ export function TermsPage() {
           body: (
             <ul>
               <li>The website is free to use and needs no account.</li>
-              <li>Do not try to disrupt the website, get around its security, or overload it with automated requests.</li>
+              <li>Do not try to break or overload the website, or get around its security. We may block access and report misuse under the law.</li>
               <li>Do not copy the website or present it, or any part of it, as an official CENTIES channel elsewhere.</li>
             </ul>
           ),
@@ -164,7 +164,7 @@ export function PrivacyPage() {
           body: (
             <p>
               Registration and payment happen on our separate registration site. This website does not receive or store any registration or payment details. The{" "}
-              <a href={`${FORM_URL}/privacy`}>registration privacy policy</a> explains what is collected there and why.
+              <a href={`${FORM_URL}/privacy`}>registration privacy policy</a> explains what is collected there, including player details and E-Certificates, and why.
             </p>
           ),
         },
@@ -236,7 +236,7 @@ export function CookiePage() {
           title: "The registration site",
           body: (
             <p>
-              The separate registration site uses one essential cookie and saves your form progress in your browser so you can finish later. Its <a href={`${FORM_URL}/cookie-policy`}>cookie policy</a>{" "}
+              The separate registration site uses a few essential cookies (for registration, email confirmation and sign-in) and saves your form progress in your browser so you can finish later. Its <a href={`${FORM_URL}/cookie-policy`}>cookie policy</a>{" "}
               explains this.
             </p>
           ),
@@ -255,27 +255,22 @@ export function SecurityPage() {
   return (
     <LegalLayout
       title="Security"
-      intro="How this website is protected, how to stay safe, and how to report a security problem."
+      intro="How we keep this website safe, how you can stay safe, and how to report a problem."
       updated={UPDATED}
       sections={[
         {
           id: "design",
-          title: "A simple, static website",
-          body: (
-            <p>
-              Every page of this website is a ready-made static page. There are no logins, no database and no forms on this site, so there is no personal data here to steal and very little to attack.
-            </p>
-          ),
+          title: "Safe to visit",
+          body: <p>This website is only for information. You do not sign in or fill in any form here, so you never have to give it your personal details.</p>,
         },
         {
           id: "protection",
-          title: "Protection in place",
+          title: "How we protect it",
           body: (
             <ul>
-              <li>The whole website uses an encrypted connection (HTTPS), and browsers are told to always use it.</li>
-              <li>A strict security policy lets pages load code, fonts and images only from this website. No third-party scripts or trackers run here.</li>
-              <li>Other websites cannot show our pages inside their own (protection against click-jacking).</li>
-              <li>All documents and photographs are hosted on this website itself, not loaded from other sites.</li>
+              <li>Every page opens over a secure, encrypted connection (the lock in your browser).</li>
+              <li>There are no advertisements and no trackers.</li>
+              <li>Photographs and documents come from this website itself, and are added only by the CENTIES team.</li>
             </ul>
           ),
         },
@@ -285,7 +280,7 @@ export function SecurityPage() {
           body: (
             <p>
               Registration and payment happen on the separate registration site ({host(FORM_URL)}). Payments are made on the payment provider’s secure checkout page, so card, UPI and bank details
-              never reach CENTIES. Read the <a href={`${FORM_URL}/security`}>registration site security page</a> for details.
+              never reach CENTIES. College and player details are kept private there. Read the <a href={`${FORM_URL}/security`}>registration site security page</a> for details.
             </p>
           ),
         },
@@ -294,7 +289,7 @@ export function SecurityPage() {
           title: "Stay safe",
           body: (
             <ul>
-              <li>CENTIES will never call or message you asking for an OTP, card PIN, CVV or UPI PIN.</li>
+              <li>CENTIES will never call or message you asking for an OTP, password, card PIN, CVV or UPI PIN.</li>
               <li>
                 Register and pay only through the official registration site, reached from the <a href={REGISTER_URL}>Register</a> button on this website.
               </li>
@@ -313,8 +308,8 @@ export function SecurityPage() {
                 office at <a href={`mailto:${ORG.email}`}>{ORG.email}</a>.
               </p>
               <p>
-                Our contact details for security reports are also published in the standard <a href="/.well-known/security.txt">security.txt</a> file. Please do not access, change or delete other
-                people’s data while testing.
+                Our contact details for security reports are also published in the standard <a href="/.well-known/security.txt">security.txt</a> file. Please do not open, change or delete other
+                people’s data. For safety, we do not publish the technical details of our protection.
               </p>
             </>
           ),

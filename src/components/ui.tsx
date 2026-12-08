@@ -176,6 +176,7 @@ type BtnSize = "sm" | "md";
 const BTN_SIZE: Record<BtnSize, string> = { sm: "min-h-8 text-[13px] after:bottom-0.5", md: "min-h-10 text-sm after:bottom-1" };
 const BTN_BASE =
   "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-sm font-bold transition-colors duration-300 " +
+  "before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] " + // a taller tap area for fingers (44px or more), not visible
   "after:absolute after:left-0 after:h-0.5 after:w-1/2 after:rounded-full after:bg-current after:transition-[width] after:duration-300 after:ease-out hover:after:w-full focus-visible:after:w-full " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4";
 const BTN_VARIANT: Record<BtnVariant, string> = {

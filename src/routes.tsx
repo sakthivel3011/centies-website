@@ -121,7 +121,7 @@ export const routes: RouteObject[] = [
       { path: "/terms", lazy: page(legal, "TermsPage"), handle: { meta: { title: "Terms of Service", description: "The terms for using the CENTIES Association website and its downloads." } } },
       { path: "/privacy", lazy: page(legal, "PrivacyPage"), handle: { meta: { title: "Privacy policy", description: "What information the CENTIES website collects — very little — and how it is handled." } } },
       { path: "/cookie-policy", lazy: page(legal, "CookiePage"), handle: { meta: { title: "Cookie policy", description: "The CENTIES website sets no cookies and uses no tracking. Here is exactly what it stores." } } },
-      { path: "/security", lazy: page(legal, "SecurityPage"), handle: { meta: { title: "Security", description: "How the CENTIES website is protected, and how to report a security problem." } } },
+      { path: "/security", lazy: page(legal, "SecurityPage"), handle: { meta: { title: "Security", description: "How we keep the CENTIES website safe, and how to report a problem." } } },
       { path: "/support", lazy: page(legal, "SupportPage"), handle: { meta: { title: "Support", description: "Who to contact for help with the CENTIES website, registration or the championship." } } },
       { path: "*", lazy: page(() => import("./pages/NotFoundPage"), "NotFoundPage"), handle: { meta: NOT_FOUND } },
     ],

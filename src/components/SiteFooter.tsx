@@ -22,10 +22,10 @@ const COLUMNS = [
       ["/downloads", "Downloads"],
     ],
   },
-  // Support has its own column below, so it is left out here
+  // Support is in the Contact column below, so it is left out here
   { title: "Legal", links: LEGAL_PAGES.filter((p) => p.to !== "/support").map((p) => [p.to, p.label]) },
   {
-    title: "Support",
+    title: "Contact",
     links: [
       ["/contact", "Contact Details"],
       ["/support", "Support page"],
@@ -48,7 +48,7 @@ export function SiteFooter() {
             <span className="font-display text-[22px] font-extrabold tracking-wide text-white">CENTIES</span>
           </Link>
           {/* Same as the registration site: the TN Reg. No. under the logo, the official phone number under it; the
-              address sits in the Support column */}
+              address sits in the Contact column */}
           <p className="mt-3 text-[13px] text-white/60">{ORG.regNo}</p>
           <p className="mt-1 text-[13px]">
             <a href={ORG.phoneHref} className="inline-block py-1 text-white/80 transition-colors hover:text-white sm:py-0">
@@ -68,8 +68,10 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              {c.title === "Support" && (
-                <li className="mx-auto max-w-xs leading-relaxed sm:mx-0">{ORG.address.join(", ")}</li>
+              {c.title === "Contact" && (
+                <li className="mx-auto max-w-xs leading-relaxed sm:mx-0">
+                  <address className="not-italic">{ORG.address.join(", ")}</address>
+                </li>
               )}
             </ul>
           </nav>

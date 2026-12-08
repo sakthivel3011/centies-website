@@ -32,7 +32,7 @@ describe("site content", () => {
   });
 
   it("every sport has its illustration", () => {
-    for (const s of [...EVENTS.M, ...EVENTS.W]) expect(existsSync(pub(`images/sports/${s.code}.webp`)), s.code).toBe(true);
+    for (const s of [...EVENTS.M, ...EVENTS.W]) for (const dir of ["", "thumb/"]) expect(existsSync(pub(`images/sports/${dir}${s.code}.webp`)), dir + s.code).toBe(true);
   });
 
   it("history covers 2010–2020 and 2023–2026, with a results PDF for each year up to 2025", () => {
