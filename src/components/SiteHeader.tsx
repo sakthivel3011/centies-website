@@ -218,7 +218,8 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/images/logo/centies-logo-96.webp" alt="" width={44} height={44} className="size-10 lg:size-11" />
           <span className="leading-none">
-            <span className="block font-display text-[23px] font-extrabold tracking-wide text-royal-700">CENTIES</span>
+            <span className="block font-display text-[23px] font-extrabold tracking-wide text-royal-700">CENTIES<span className="hidden sm:inline"> Association</span></span>
+            <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted sm:hidden">Association</span>
             <span className="hidden text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted sm:block">Inter Engineering Sports</span>
           </span>
         </Link>
